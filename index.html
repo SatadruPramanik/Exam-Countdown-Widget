@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Countdown</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Exam Countdown</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Add Exam Form -->
+            <section class="form-section">
+                <h2>Add New Exam</h2>
+                <form id="examForm" class="exam-form">
+                    <div class="form-group">
+                        <label for="examName">Exam Name</label>
+                        <input type="text" id="examName" placeholder="e.g., Mathematics Final" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="examDate">Date</label>
+                            <input type="date" id="examDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="examTime">Time</label>
+                            <input type="time" id="examTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examDuration">Duration (hours)</label>
+                        <input type="number" id="examDuration" min="0.5" step="0.5" placeholder="e.g., 3" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Exam</button>
+                </form>
+            </section>
+
+            <!-- Exams List -->
+            <section class="exams-section">
+                <h2>My Exams</h2>
+                <div id="examsList" class="exams-list">
+                    <p class="empty-state">No exams yet. Add one to get started!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for Practice Timer -->
+    <div id="timerModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 id="modalExamName"></h3>
+            <div class="timer-display">
+                <div class="timer-value">
+                    <span id="timerHours">0</span>:<span id="timerMinutes">00</span>:<span id="timerSeconds">00</span>
+                </div>
+                <p class="timer-label">Practice Timer</p>
+            </div>
+            <div class="timer-controls">
+                <button id="startBtn" class="btn btn-secondary">Start</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
